@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Real fibered morphisms induce tangent isomorphisms at smooth real points"
+  description: >-
+    Let f be a dominant real fibered morphism between equidimensional varieties
+    over a real closed field R. At an R-point x where the source is smooth and
+    the target is smooth at f(x), the differential of f is an isomorphism of
+    Zariski tangent spaces. This formalizes Theorem 2.4.13 of Mario Kummer's
+    dissertation. The proof reduces a failure of surjectivity to ramification
+    on a curve and rules it out using the two signs of a uniformizer and a
+    bound on the trace of a square.
+  authors: ["Mario Kummer"]
+  responsible_maintainers: ["Mario Kummer"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AG"]
+  msc2020: ["14P05", "12J15"]
+
+sources:
+  - title: "From Hyperbolic Polynomials to Real Fibered Morphisms"
+    authors: ["Mario Kummer"]
+    type: "Doctoral dissertation, Universität Konstanz, 2016"
+    id: "urn:nbn:de:bsz:352-0-348808"
+    location: "Theorem 2.4.13, p. 23. https://d-nb.info/1114894567/34#page=26"
+    relationship: "formalizes"
+    note: >-
+      The statement follows §§1.1 and 2.4 and Definition 2.1.1. The proof adapts
+      the curve reduction in §2.3 and Lemmas 2.4.11–12. A trace estimate replaces
+      the counting argument behind Lemma 2.1.16.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorem 2.4.13 in full, including reducible varieties and arbitrary real
+    closed base fields. No global finiteness or flatness assumption on f.
+    The separate proof of the curve case allows a singular source. Only
+    Kummer.theorem_2_4_13 is selected for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kummer.theorem_2_4_13"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel Codex agents read the thesis, searched Mathlib, developed
+        the reduction and trace argument, wrote the Lean modules, and iterated
+        with Lean 4.37.0, Lake, and Mathlib v4.37.0. Checks included builds,
+        inspection of theorem axioms, and comparison of the independent statement
+        with the source.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "Hosted model inference and local CPU for Lean"
+      prompting_notes: >-
+        Formalize Theorem 2.4.13 and its proof from the supplied dissertation
+        and prepare a Palomar submission.
+  notes: >-
+    Mario Kummer specified the result and supplied the mathematical source,
+    author and maintainer attribution, and license choice. Codex developed the
+    Lean implementation and prepared the submission materials.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    No known change to the hypotheses or conclusion. Smoothness at a rational
+    point uses the regular local ring criterion. Tangents are derivations and
+    isomorphism is bijectivity of a linear map. The tests in the definition
+    of real fiberedness range over fields in the same universe as the schemes.
+    The proof retains target equidimensionality in the statement although only
+    source equidimensionality is used. It works with prime quotients of local
+    rings in place of global choices of curves. A dominating valuation ring and
+    a trace bound replace normalization and counting orderings. The supporting
+    thesis results are used in adapted forms, without claiming their entire
+    original statements as additional registered results.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    The agents compared the theorem, definitions, and proof strategy against
+    the dissertation and checked the Lean dependencies. No independent human
+    review of the Lean implementation is claimed.
+
+alignment:
+  namespace: "Kummer"
+  statements:
+    - source: "Theorem 2.4.13"
+      lean: "Kummer.theorem_2_4_13"
+      module: "Solution"
+      status: "proved"
+      note: "The statement in Challenge is independent of the proof development."
+    - source: "Lemma 2.4.11"
+      lean: "Kummer.curveNonvanishing"
+      module: "Kummer2413.CurveLemma"
+      status: "proved"
+      note: "Contrapositive, as a supplementary result outside Comparator's selection."
+
+acknowledgements: >-
+  Lean and Mathlib contributors. The project layout, validation scripts,
+  dependency pins, and license come from PalomarRegistry/PalomarTemplate.
